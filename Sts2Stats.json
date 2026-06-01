@@ -1,0 +1,11 @@
+{
+  "id": "Sts2Stats",
+  "name": "Run Stats",
+  "author": "Indeedhat",
+  "description": "Track stats",
+  "version": "v0.0.1",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}
