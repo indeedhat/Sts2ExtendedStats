@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MegaCrit.Sts2.Core.Platform;
 using Godot;
 
 namespace Sts2Stats.Sts2StatsCode;
@@ -45,8 +46,13 @@ public class RunState
 
         foreach (Player player in run.Players) {
             MainFile.Logger.Info($"assigning player: {player.NetId}");
+
+            var playerName = PlatformUtil.PrimaryPlatform != PlatformType.None
+                ? PlatformUtil.GetPlayerName(PlatformUtil.PrimaryPlatform, player.NetId)
+                : "[Unknown]";
+
             state.Players.Add(player.NetId, new PlayerStats{
-                Username = "TODO",
+                Username = playerName,
                 Character = player.Character.Id.Entry,
             });
         }
